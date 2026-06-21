@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="com.exam.entity">
+    <class name="PaperQuestion" table="paper_question">
+        <id name="id" column="id">
+            <generator class="native"/>
+        </id>
+        <property name="paperId" column="paper_id" not-null="true"/>
+        <property name="questionId" column="question_id" not-null="true"/>
+        <property name="questionScore" column="question_score" precision="5" scale="2" not-null="true"/>
+        <property name="questionOrder" column="question_order" not-null="true"/>
+        <many-to-one name="question" class="Question" column="question_id" insert="false" update="false"/>
+    </class>
+</hibernate-mapping>

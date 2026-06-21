@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- 数据库连接配置 -->
+        <property name="connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="connection.url">jdbc:mysql://localhost:3306/exam_system?useSSL=false&amp;serverTimezone=Asia/Shanghai&amp;characterEncoding=UTF-8&amp;useUnicode=true</property>
+        <property name="connection.username">root</property>
+        <property name="connection.password">123456</property>
+
+        <!-- 方言 -->
+        <property name="dialect">org.hibernate.dialect.MySQL8Dialect</property>
+
+        <!-- SQL显示与格式化 -->
+        <property name="show_sql">true</property>
+        <property name="format_sql">true</property>
+
+        <!-- 自动建表 -->
+        <property name="hbm2ddl.auto">update</property>
+
+        <!-- 连接池配置 -->
+        <property name="connection.pool_size">20</property>
+
+        <!-- 二级缓存配置 -->
+        <property name="cache.use_second_level_cache">false</property>
+        <!-- 映射文件 -->
+        <mapping class="com.exam.entity.User"/>
+        <mapping class="com.exam.entity.Question"/>
+        <mapping class="com.exam.entity.QuestionOption"/>
+        <mapping class="com.exam.entity.KnowledgePoint"/>
+        <mapping class="com.exam.entity.Paper"/>
+        <mapping class="com.exam.entity.PaperQuestion"/>
+        <mapping class="com.exam.entity.Exam"/>
+        <mapping class="com.exam.entity.StudentAnswer"/>
+        <mapping class="com.exam.entity.Score"/>
+    </session-factory>
+</hibernate-configuration>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="com.exam.entity">
+    <class name="ExamRecord" table="exam_record">
+        <id name="id" column="id">
+            <generator class="native"/>
+        </id>
+        <property name="studentId" column="student_id" not-null="true"/>
+        <property name="paperId" column="paper_id" not-null="true"/>
+        <property name="startTime" column="start_time" type="timestamp" not-null="true"/>
+        <property name="submitTime" column="submit_time" type="timestamp"/>
+        <property name="score" column="score" precision="10" scale="2"/>
+        <property name="status" column="status" length="20" not-null="true"/>
+        <list name="answerRecords" cascade="all-delete-orphan" inverse="true">
+            <key column="exam_record_id"/>
+            <index column="id"/>
+            <one-to-many class="AnswerRecord"/>
+        </list>
+        <many-to-one name="paper" class="Paper" column="paper_id" insert="false" update="false"/>
+    </class>
+</hibernate-mapping>

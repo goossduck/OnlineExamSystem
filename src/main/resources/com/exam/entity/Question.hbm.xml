@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="com.exam.entity">
+    <class name="Question" table="question">
+        <id name="id" column="id">
+            <generator class="native"/>
+        </id>
+        <property name="title" column="title" type="text" not-null="true"/>
+        <property name="type" column="type" not-null="true"/>
+        <property name="optionA" column="option_a" length="500"/>
+        <property name="optionB" column="option_b" length="500"/>
+        <property name="optionC" column="option_c" length="500"/>
+        <property name="optionD" column="option_d" length="500"/>
+        <property name="answer" column="answer" length="500" not-null="true"/>
+        <property name="subject" column="subject" length="50" not-null="true"/>
+        <property name="knowledge" column="knowledge" length="100"/>
+        <property name="difficulty" column="difficulty" not-null="true"/>
+        <property name="score" column="score" precision="5" scale="2" not-null="true"/>
+        <property name="createTime" column="create_time" type="timestamp"/>
+    </class>
+</hibernate-mapping>

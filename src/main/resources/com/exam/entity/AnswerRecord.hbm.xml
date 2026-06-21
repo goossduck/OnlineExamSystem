@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="com.exam.entity">
+    <class name="AnswerRecord" table="answer_record">
+        <id name="id" column="id">
+            <generator class="native"/>
+        </id>
+        <property name="examRecordId" column="exam_record_id" not-null="true"/>
+        <property name="questionId" column="question_id" not-null="true"/>
+        <property name="studentAnswer" column="student_answer" length="500"/>
+        <property name="correctAnswer" column="correct_answer" length="500" not-null="true"/>
+        <property name="isCorrect" column="is_correct" type="boolean"/>
+        <property name="score" column="score" precision="5" scale="2"/>
+        <many-to-one name="question" class="Question" column="question_id" insert="false" update="false"/>
+    </class>
+</hibernate-mapping>

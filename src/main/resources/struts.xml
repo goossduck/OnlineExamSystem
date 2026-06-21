@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
+        "http://struts.apache.org/dtds/struts-2.5.dtd">
+
+<struts>
+    <constant name="struts.enable.DynamicMethodInvocation" value="false"/>
+    <constant name="struts.devMode" value="true"/>
+    <constant name="struts.i18n.encoding" value="UTF-8"/>
+    <constant name="struts.multipart.maxSize" value="10485760"/>
+    <constant name="struts.action.extension" value="action,,"/>
+
+    <package name="default" namespace="/" extends="struts-default">
+        <interceptors>
+            <interceptor name="loginInterceptor" class="com.exam.interceptor.LoginInterceptor"/>
+            <interceptor name="roleInterceptor" class="com.exam.interceptor.RoleInterceptor"/>
+            
+            <interceptor-stack name="examStack">
+                <interceptor-ref name="loginInterceptor"/>
+                <interceptor-ref name="roleInterceptor"/>
+                <interceptor-ref name="defaultStack"/>
+            </interceptor-stack>
+        </interceptors>
+
+        <global-results>
+            <result name="login" type="redirect">${#request.contextPath}/user/login.action</result>
+            <result name="noPermission" type="redirect">${#request.contextPath}/noPermission.jsp</result>
+            <result name="error" type="redirect">${#request.contextPath}/error.jsp</result>
+        </global-results>
+
+        <action name="">
+            <result type="redirect">${#request.contextPath}/user/login.action</result>
+        </action>
+    </package>
+
+    <package name="user" namespace="/user" extends="default">
+        <action name="login" class="com.exam.action.UserAction" method="login">
+            <result name="success" type="redirect">
+                <param name="location">${redirectUrl}</param>
+            </result>
+            <result name="error" type="redirect">${#request.contextPath}/login.jsp</result>
+        </action>
+        
+        <action name="logout" class="com.exam.action.UserAction" method="logout">
+            <result name="success" type="redirect">${#request.contextPath}/login.jsp</result>
+        </action>
+        
+        <action name="changePassword" class="com.exam.action.UserAction" method="changePassword">
+            <interceptor-ref name="examStack"/>
+            <result name="success">/changePassword.jsp</result>
+            <result name="error">/changePassword.jsp</result>
+        </action>
+        
+        <action name="viewProfile" class="com.exam.action.UserAction" method="viewProfile">
+            <interceptor-ref name="examStack"/>
+            <result name="success">/student/profile.jsp</result>
+        </action>
+    </package>
+
+    <package name="question" namespace="/question" extends="default">
+        <action name="list" class="com.exam.action.QuestionAction" method="list">
+            <interceptor-ref name="examStack"/>
+            <result name="success">/teacher/questionList.jsp</result>
+        </action>
+        
+        <action name="add" class="com.exam.action.QuestionAction" method="add">
+            <interceptor-ref name="examStack"/>
+            <result name="success">/teacher/questionAdd.jsp</result>
+            <result name="input">/teacher/questionAdd.jsp</result>
+        </action>
+        
+        <action name="save" class="com.exam.action.QuestionAction" method="save">
+            <interceptor-ref name="examStack"/>
+            <result name="success" type="redirect">${#request.contextPath}/question/list.action</result>
+            <result name="input">/teacher/questionAdd.jsp</result>
+        </action>
+        
+        <action name="edit" class="com.exam.action.QuestionAction" method="edit">
+            <interceptor-ref name="examStack"/>
+            <result name="success">/teacher/questionEdit.jsp</result>
+        </action>
+        
+        <action name="update" class="com.exam.action.QuestionAction" method="update">
+            <interceptor-ref name="examStack"/>
+            <result name="success" type="redirect">${#request.contextPath}/question/list.action</result>
+            <result name="input">/teacher/questionEdit.jsp</result>
+        </action>
+        
+        <action name="delete" class="com.exam.action.QuestionAction" method="delete">
+            <interceptor-ref name="examStack"/>
+            <result name="success" type="redirect">${#request.contextPath}/question/list.action</result>
+        </action>
+    </package>
+
+    <package name="paper" namespace="/paper" extends="default">
+        <action name="list" class="com.exam.action.PaperAction" method="list">
+            <interceptor-ref name="examStack"/>
+            <result name="success">/teacher/paperList.jsp</result>
+        </action>
+        
+        <action name="create" class="com.exam.action.PaperAction" method="create">
+            <interceptor-ref name="examStack"/>
+            <result name="success">/teacher/paperCreate.jsp</result>
+        </action>
+        
+        <action name="save" class="com.exam.action.PaperAction" method="save">
+            <interceptor-ref name="examStack"/>
+            <result name="success" type="redirect">${#request.contextPath}/paper/list.action</result>
+        </action>
+        
+        <action name="manual" class="com.exam.action.PaperAction" method="manual">
+            <interceptor-ref name="examStack"/>
+            <result name="success">/teacher/paperManual.jsp</result>
+        </action>
+        
+        <action name="random" class="com.exam.action.PaperAction" method="random">
+            <interceptor-ref name="examStack"/>
+            <result name="success">/teacher/paperRandom.jsp</result>
+        </action>
+        
+        <action name="generateRandom" class="com.exam.action.PaperAction" method="generateRandom">
+            <interceptor-ref name="examStack"/>
+            <result name="success" type="redirect">${#request.contextPath}/paper/list.action</result>
+            <result name="error">/teacher/paperRandom.jsp</result>
+        </action>
+        
+        <action name="saveManual" class="com.exam.action.PaperAction" method="saveManual">
+            <interceptor-ref name="examStack"/>
+            <result name="success" type="redirect">${#request.contextPath}/paper/list.action</result>
+            <result name="error">/teacher/paperManual.jsp</result>
+        </action>
+        
+        <action name="publish" class="com.exam.action.PaperAction" method="publish">
+            <interceptor-ref name="examStack"/>
+            <result name="success">/teacher/paperPublish.jsp</result>
+        </action>
+    </package>
+
+    <package name="exam" namespace="/exam" extends="default">
+        <action name="list" class="com.exam.action.ExamAction" method="list">
+            <interceptor-ref name="examStack"/>
+            <result name="success">/student/examList.jsp</result>
+        </action>
+        
+        <action name="start" class="com.exam.action.ExamAction" method="start">
+            <interceptor-ref name="examStack"/>
+            <result name="success">/student/examStart.jsp</result>
+            <result name="error" type="redirect">${#request.contextPath}/exam/list.action</result>
+        </action>
+        
+        <action name="submit" class="com.exam.action.ExamAction" method="submit">
+            <interceptor-ref name="examStack"/>
+            <result name="success" type="redirect">${#request.contextPath}/exam/list.action</result>
+        </action>
+    </package>
+
+    <package name="score" namespace="/score" extends="default">
+        <action name="list" class="com.exam.action.ScoreAction" method="list">
+            <interceptor-ref name="examStack"/>
+            <result name="success">/student/scoreList.jsp</result>
+        </action>
+        
+        <action name="detail" class="com.exam.action.ScoreAction" method="detail">
+            <interceptor-ref name="examStack"/>
+            <result name="success">/student/scoreDetail.jsp</result>
+        </action>
+        
+        <action name="statistics" class="com.exam.action.ScoreAction" method="statistics">
+            <interceptor-ref name="examStack"/>
+            <result name="success">/teacher/scoreStatistics.jsp</result>
+        </action>
+        
+        <action name="teacherList" class="com.exam.action.ScoreAction" method="teacherList">
+            <interceptor-ref name="examStack"/>
+            <result name="success">/teacher/scoreList.jsp</result>
+        </action>
+    </package>
+</struts>
